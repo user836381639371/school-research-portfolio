@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sebastian Stadnyk | Fruit Fly Diet Portfolio</title>
+<meta name="description" content="Pinnacle Project research portfolio: how dietary protein-to-carbohydrate ratios affect fruit fly development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style id="css">
+/* VOICE everyday: a student research portfolio, confident and tidy
+   IDEA a lab bench of fly vials: the experiment itself, made visible
+   PICTURE a rack of diet vials across the hero, food shifting from protein to sugar, larvae, pupae and red-eyed flies inside
+   COLOUR fly-eye crimson hero field, white ground, banana-food gold accent, yeast brown
+   TYPE Archivo 800 display + Source Sans 3 text
+   LAYOUT laptop: title + hook left, researcher card right, vial rack full width beneath; phone: title, rack, hook, card */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141011);--ink:light-dark(#21171a,#f3ebe8);--muted:light-dark(#66565a,#b9a9ac);--line:light-dark(#ecdfdf,#3a2d30);--red:light-dark(#b0132b,#ff7387);--btn:light-dark(#b0132b,#c4243b);--field:light-dark(#a3122a,#5e0b1a);--cream:#fff4e4;--gold:#f4b93a;--tint:light-dark(#fff8ea,#211a16);--dash:light-dark(#d4a040,#8f6c2b);--card:light-dark(#ffffff,#1b1517);--shade:light-dark(#fbf5f3,#1a1415)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+body.editing{padding-bottom:120px}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:var(--red)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top-in{display:flex;align-items:center;gap:12px;min-height:62px}
+.brand{display:flex;align-items:center;gap:8px;font:700 17px Archivo,system-ui,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap;flex:0 1 auto;overflow:hidden}
+.brand svg{flex:none}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;flex:0 1 auto}
+.tabs a{padding:19px 12px 17px;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap;font-size:16px;border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--red);border-bottom-color:var(--red)}
+@media(max-width:700px){.brand span{display:none}.tabs a{padding-inline:8px;font-size:15px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px "Source Sans 3",system-ui,sans-serif;cursor:pointer;white-space:nowrap;flex:none}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,.btn:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.6;cursor:default}
+.hero{background:var(--field);color:var(--cream)}
+.hero-grid{display:grid;gap:18px 48px;grid-template-areas:"title" "rack" "legend" "hook" "who"}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,300px);grid-template-areas:"title who" "hook who" "rack rack" "legend legend"}}
+.ga-title{grid-area:title}.ga-hook{grid-area:hook}.ga-who{grid-area:who;align-self:end}.ga-legend{grid-area:legend}
+.hero h1{font-size:clamp(30px,4.4vw,56px);font-weight:800;color:#fff;max-width:24ch}
+.hook{font-size:20px;line-height:1.45;max-width:48ch}
+.hook p{margin:0}
+.who{display:grid;gap:2px;border-top:2px solid rgba(255,244,228,.45);padding-top:14px}
+.who-l{font-size:15px;opacity:.85}
+.who strong{font:800 28px/1.1 Archivo,system-ui,sans-serif;color:#fff;letter-spacing:-.02em;margin-bottom:6px}
+.ph{font-style:italic;opacity:.8}
+.pill{justify-self:start;margin-top:12px;background:var(--gold);color:#2a1606;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.pill:hover{filter:brightness(1.06)}
+.rack{grid-area:rack;position:relative;height:clamp(210px,27vw,330px);margin-top:10px}
+.rack svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1.5px solid var(--cream);vertical-align:-2px;margin-right:7px}
+.hero .todo{background:rgba(255,255,255,.1);border-color:rgba(255,244,228,.55);color:var(--cream)}
+.hero .todo b{color:var(--gold)}
+.hero .lab{display:block;font-weight:700;font-size:15px;margin-bottom:6px;color:var(--cream)}
+.hero .g{color:var(--cream);opacity:.9}
+.hero textarea,.hero input[type=text]{background:#fff;color:#21171a;border-color:transparent}
+.in-title{font:800 clamp(24px,3vw,36px)/1.12 Archivo,system-ui,sans-serif!important;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.2vw,40px);font-weight:800}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;margin-bottom:24px}
+.sub{margin:0;color:var(--muted);max-width:58ch}
+.alt{background:var(--shade);border-block:1px solid var(--line)}
+.chip{display:inline-block;background:var(--gold);color:#2a1606;font-weight:700;font-size:15px;line-height:1.3;padding:6px 14px;border-radius:999px}
+.chip.soft{background:var(--tint);color:var(--muted);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.fld{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2vw,26px)}
+@media(min-width:760px){.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}}
+@media(min-width:760px) and (max-width:1000px){.s2{grid-column:span 3}.s4{grid-column:span 3}}
+.fld h3{font-size:23px;font-weight:700;margin-bottom:14px}
+.todo{background:var(--tint);border:2px dashed var(--dash);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.55}
+.todo b{display:block;color:var(--red);font-size:15px;margin-bottom:4px}
+.todo p{margin:0}
+.frame{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;padding:20px}
+.frame.portrait{aspect-ratio:4/5}
+.frame svg{margin-bottom:4px}
+.txt p{margin:0 0 .8em}
+.txt p:last-child,.txt ul:last-child{margin-bottom:0}
+.txt ul{margin:0 0 .8em;padding-left:1.2em}
+.txt li{margin-bottom:4px}
+.txt a{overflow-wrap:anywhere}
+.tl ul{list-style:none;padding:0 0 0 2px;margin-left:7px;border-left:3px solid var(--red)}
+.tl li{position:relative;padding:0 0 12px 20px;margin:0}
+.tl li::before{content:"";position:absolute;left:-10px;top:.4em;width:11px;height:11px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.imgs{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.imgs:empty{display:none}
+.imgs:not(:empty)+.txt:not(:empty){margin-top:16px}
+.imgs.one{grid-template-columns:minmax(0,1fr)}
+figure{margin:0}
+figure img{display:block;width:100%;border-radius:10px;border:1px solid var(--line);max-height:620px;object-fit:contain;background:var(--shade)}
+.portrait figure img{aspect-ratio:4/5;object-fit:cover}
+figcaption{font-size:15px;color:var(--muted);margin-top:6px}
+.page-head{background:var(--shade);border-bottom:1px solid var(--line)}
+.page-head h1{font-size:clamp(34px,4.4vw,54px);font-weight:800}
+.page-head p{font-size:19px;color:var(--muted);margin:10px 0 0;max-width:60ch}
+.page-head .chip{margin-top:16px}
+.cycle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.cycle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage{border-top:3px solid var(--red);padding-top:12px}
+.stage svg{display:block;width:100%;max-width:220px;height:auto;aspect-ratio:140/80}
+.stage h3{font-size:22px;margin-top:6px}
+.stage .when{color:var(--red);font-weight:700;margin:2px 0 0;font-size:16px}
+.stage p{margin:4px 0 0;font-size:16px;color:var(--muted)}
+.egg{fill:#fffaf0;stroke:var(--ink);stroke-width:2}
+.larva{fill:#fff1d6;stroke:var(--ink);stroke-width:2}
+.pupa{fill:#a2662c;stroke:var(--ink);stroke-width:2}
+.seg{stroke:var(--ink);stroke-width:1.4;opacity:.4;fill:none}
+.k{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
+.card:hover{border-color:var(--red)}
+.card h3{font-size:24px;color:var(--red)}
+.card p{margin:0;font-size:16px;color:var(--muted)}
+.card .prog{margin-top:auto;padding-top:8px;font-size:15px;font-weight:600;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card .chip{font-size:14px;padding:3px 10px}
+.g{font-size:15px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+textarea,input[type=text]{display:block;width:100%;font:16px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:2px solid var(--red);outline-offset:1px}
+.imged{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.imged>div{flex-basis:100%}
+.thumb{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px}
+.thumb img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+@media(max-width:480px){.thumb{grid-template-columns:56px minmax(0,1fr)}.thumb img{width:56px;height:56px}.thumb .btn{grid-column:2;justify-self:start}}
+.opt{font-size:15px;color:var(--muted)}
+.upmsg{font-size:15px;color:var(--muted)}
+.banner{background:var(--tint);border-bottom:1px solid var(--dash);padding-block:12px}
+.banner .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.editbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.08);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.eb-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.eb-txt{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:15px}
+.eb-msg{color:var(--red);font-weight:600}
+.eb-prog,.eb-tip{color:var(--muted)}
+@media(max-width:600px){.eb-tip{display:none}}
+.foot{border-top:1px solid var(--line);color:var(--muted);font-size:15px;padding-block:24px}
+.foot-in{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.foot strong{color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="app"><p class="band">Loading the portfolio…</p></div>
+<noscript><p class="band">This portfolio needs JavaScript turned on to display.</p></noscript>
+<script type="application/json" id="state">{"v":1,"f":{"name":"Sebastian Stadnyk","question":"How does the protein-to-carbohydrate ratio in a diet affect the development time of fruit flies. ","hypothesis":"If the protein-to-carbohydrate ratio in a fruit fly diet increases, then developmental time will decrease because protein provides nutrients needed for growth and development.","changed":"What I will change next semester is the protein to carbohydrate ratio in the fruit fly's diet. I will use different ratios for each experimental group and a standard diet as the control. I will keep the food amount and environmental conditions consistent.","measured":"I haven't measured yet but I will measure how many days it takes for the fruit flies to reach adulthood. I will record the developmental times for each group and compare the averages to see how diet affected development.","bio":"My name is Sebastian Stadnyk, I'm in 11th grade at Innovation Academy. I joined the pinnacle project class to explore new interests and make something out of that interest. After high school I'm not sure what ill study, I'm not set on biology just yet.","contact":"2000156676@fcstu.org","resume":"My current resume consists of biology class in freshman year, earth systems class in sophomore year, and research class in junior year.","hook":"This project investigates how different amounts of protein and carbohydrates in fruit fly food affect how quickly the fruit flies develop into adults.","pastwork":"In my junior year I worked on an engineering project for \"Making Fun\" I designed a cleaning robot for the water. Besides that I haven't had any other major projects.","fun":"- This is my first biology related project\n- I don't know anything about fruit flies\n- I wasn't planning on doing this project but ended up thinking it was interesting after more research","ideation":"I chose this topic because I wanted to learn how nutrition affects growth and development. I considered other biology topics but decided to study fruit flies because they are commonly used in research and develop quickly. I wanted to see how different amounts of protein and carbohydrates in their food affect their development.","background":"Previous research shows that the amount of protein and sugar in a fruit fly's diet can affect its growth and development. Matzkin et al. (2011) found that different diets affected fruit-fly development and metabolism. Ormerod et al. (2017) explained how diet can affect fruit-fly health and growth. Buch et al. (2008) studied how protein and sugar affect processes involved in growth. Mudunuri et al. (2024) also found that diet can affect fruit-fly development.","concept":"","method":"1. Prepare different diets with different protein-to-carbohydrate ratios.\n\n2. Divide the fruit flies into groups and give each group a different diet.\n\n3. Keep the temperature, lighting, and other conditions the same.\n\n4. Observe the flies regularly and record when eggs, larvae, pupae, and adults appear.\n\n5. Record the number of days it takes each group to reach adulthood.\n\n6. Compare the results using averages and graphs.\n\n7. Decide whether the results support my hypothesis.","timeline":"December: Finish all research\nJanuary: Gather materials and prepare the diets.\nFebruary: Set up the experiment and begin observations.\nMarch: Continue the experiment and record development.\nApril: Organize the data and create graphs.\nMay: Finish the project and prepare the final presentation."},"img":{"concept":[{"src":"data:image/jpeg;base64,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","cap":""}]}}</script>
+<script id="main">
+{
+const KEY='ffp-draft';
+const TITLE='Investigating the Effects of Dietary Protein-to-Carbohydrate Ratios on Fruit Fly Development';
+const HOOK_G='One sentence that tells visitors what you are investigating and why it matters, written so someone who is not a scientist understands it.';
+const TABS=[
+{id:'home',label:'Home'},
+{id:'about',label:'About me',req:1,h:'About the researcher',intro:'Who you are, what you bring to this project, and how to reach you.'},
+{id:'process',label:'Process',req:1,h:'Research process',intro:'How the project went from a question to a working experiment.'},
+{id:'product',label:'Product',h:'Results and product',intro:'What the experiment produced: data, findings, photos and the poster.'},
+{id:'perspective',label:'Perspective',h:'Perspective',intro:'What the project taught you and why it matters beyond the lab.'}
+];
+const F=[
+{k:'question',t:'home',s:3,txt:1,h:'Research question',g:'Write your question as one sentence. For example: “How does the protein-to-carbohydrate ratio of the larval diet affect development time and survival in <i>Drosophila melanogaster</i>?” Change it to match exactly what you tested.'},
+{k:'hypothesis',t:'home',s:3,txt:1,h:'Hypothesis',g:'Your prediction, written as “If… then… because…”. Base the “because” on what you found in your background research.'},
+{k:'changed',t:'home',s:3,txt:1,h:'What I changed',g:'Your independent variable: each P:C ratio you tested, which diet was your control, and what you used as the protein source (often yeast) and the carbohydrate source (often sucrose).'},
+{k:'measured',t:'home',s:3,txt:1,h:'What I measured',g:'Your dependent variables and how you measured them, such as days from egg to pupa and to adult, the percentage of larvae that survived to adulthood, and adult size or weight.'},
+{k:'photo',t:'about',s:2,img:'one',max:900,portrait:1,h:'Professional photo',g:'A clear photo of you from the shoulders up, in good light, against a plain background.'},
+{k:'bio',t:'about',s:4,txt:1,h:'About me',g:'3 to 5 sentences in first person: your name, grade and school, why you joined the Pinnacle program, what got you interested in biology and nutrition, and what you hope to study or do after high school.'},
+{k:'contact',t:'about',s:2,txt:1,h:'Contact',g:'Your school email address and, if you have one, a LinkedIn link. Leave out your home address and personal phone number.'},
+{k:'resume',t:'about',s:4,txt:1,img:'many',opt:1,max:1600,h:'Resume',g:'Your education, relevant classes (for example AP Biology or Chemistry), lab skills from this project (caring for fly stocks, making fly food, using a microscope, analyzing data in Sheets or Excel), awards and activities. Put each item on its own line starting with a dash. You can also upload your resume as an image.'},
+{k:'pastwork',t:'about',s:3,txt:1,img:'many',opt:1,h:'Past work',g:'Other projects you are proud of: science fair entries, class research, competitions or volunteering. One or two lines each, with a photo if you have one.'},
+{k:'fun',t:'about',s:3,txt:1,h:'Fun facts',g:'3 to 5 short facts that show who you are outside the lab, such as hobbies, sports, music or a surprising skill. Start each one with a dash.'},
+{k:'ideation',t:'process',s:3,txt:1,h:'Ideation',g:'How you chose this topic: what sparked your interest (a class, an article, a question about diet and growth), which other ideas you considered, and why you settled on fruit flies and P:C ratios.'},
+{k:'background',t:'process',s:3,txt:1,h:'Background research',g:'Summarize 3 to 5 sources in your own words: what scientists already know about how the balance of protein and carbohydrate affects fly growth, survival and lifespan, why <i>Drosophila</i> is a useful model organism, and the gap your project fills. Work on “nutritional geometry” by Simpson and Raubenheimer is a good place to start. Cite every source in the format your teacher requires.'},
+{k:'concept',t:'process',s:2,txt:1,img:'one',max:1600,h:'Concept map',g:'Upload a diagram that links your ideas: diet P:C ratio, then feeding and growth, then development time, survival and adult size, plus what you kept the same (temperature, light cycle, larvae per vial, fly strain). Canva or Google Drawings work well. Add a sentence explaining it.'},
+{k:'method',t:'process',s:4,txt:1,img:'many',opt:1,h:'Methodology',g:'Step by step, so someone else could repeat it: the fly strain; the recipe for each diet and its P:C ratio; how many vials per diet and how many eggs or larvae per vial; incubator temperature and light cycle; what you recorded and how often; and how you analyzed the data (averages, graphs, a statistical test such as ANOVA). Add photos of your setup if you have them.'},
+{k:'timeline',t:'process',s:6,txt:1,tl:1,h:'Timeline',g:'One milestone per line, starting with a dash, for example “- September: chose my topic and read background papers”. Include the proposal, ordering supplies, a pilot trial, the main experiment, data analysis, the poster and the final presentation, and note which are done.'},
+{k:'results',t:'product',s:4,txt:1,h:'Results',g:'Your main findings in plain language, with numbers: which diet led to the fastest development, the highest survival and the largest adults, and whether your hypothesis was supported. If you are still collecting data, describe what you have so far.'},
+{k:'iteration',t:'product',s:2,txt:1,h:'Iteration',g:'What went wrong or changed between trials and how you fixed it, such as mold in the vials, too many larvae per vial, food that was too wet or dry, or flies escaping.'},
+{k:'data',t:'product',s:3,txt:1,img:'many',max:1600,h:'Data',g:'Upload your graphs and tables, for example average days to adulthood for each diet with error bars, or percent survival per diet. Add a caption to each saying what it shows.'},
+{k:'poster',t:'product',s:3,img:'one',max:2000,h:'Research poster',g:'Upload an image of your research poster once it is finished. Export it from Canva or PowerPoint as a PNG or JPG.'},
+{k:'gallery',t:'product',s:6,img:'many',h:'Pictures and videos',g:'Photos of your vials, larvae, pupae and adult flies under the microscope, and your lab setup. Give each one a caption. For a video, upload a still from it and put the video link in the caption.'},
+{k:'reflection',t:'perspective',s:3,txt:1,h:'Reflection',g:'What you learned about science and about yourself, the hardest part of the project, and what you would do differently next time.'},
+{k:'empathy',t:'perspective',s:3,txt:1,h:'Empathy',g:'Who could benefit from this kind of research? Fruit flies share many genes and metabolic pathways with humans, so diet studies in flies help scientists understand human nutrition, growth and health. Connect your project to real people.'},
+{k:'journal',t:'perspective',s:2,txt:1,tl:1,h:'Journal',g:'Short dated entries from your lab notebook, one per line starting with a dash, for example “- Oct 12: made the first batch of diets”. Include highlights and setbacks.'},
+{k:'inspiration',t:'perspective',s:2,txt:1,h:'Inspiration',g:'People, scientists, teachers, books or experiences that inspired this project, and why.'},
+{k:'impact',t:'perspective',s:2,txt:1,h:'Impact potential',g:'How your results could matter beyond class: what they suggest about diet and development, new questions they raise, and the next experiment you would run, such as testing adult lifespan or egg laying on the same diets.'}
+];
+const EGG='<ellipse cx="62" cy="44" rx="30" ry="12" class="egg"/><path d="M91 41q12-8 24-6M91 46q12-2 22-8" class="k"/>';
+const LARVA='<path d="M20 46C20 35 34 33 58 34L102 36C114 37 120 41 120 46C120 51 114 55 102 56L58 58C34 59 20 57 20 46Z" class="larva"/><path d="M38 35V57M52 34V58M66 34V58M80 35V57M94 35V57M107 37V55" class="seg"/><path d="M120 44l6-3M120 48l6 3" class="k"/>';
+const PUPA='<path d="M26 44C26 33 42 31 70 31C96 31 110 35 113 44C110 53 96 57 70 57C42 57 26 55 26 44Z" class="pupa"/><path d="M44 33V55M60 31V57M76 31V57M92 33V55" class="seg"/><path d="M112 40l11-8M112 48l11 8" class="k"/>';
+const STAGES=[
+['Egg','About 1 day','Laid on the food surface, then hatches into a tiny larva.',EGG],
+['Larva','About 4 days','Eats almost nonstop and molts twice, growing through three stages called instars.',LARVA],
+['Pupa','About 4 days','Stops eating, forms a hard case and rebuilds its body into an adult.',PUPA],
+['Adult','Emerges around day 9 to 10','Climbs out of the pupal case, a moment called eclosion.',null]
+];
+const CAM='<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="11" width="32" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 11l3-5h6l3 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="20" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
+const PLUS='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+function fly(x,y,s,a){
+  const B='#c88a3c',T='#a96c2c',K='#2b130b',E='#e3172f',f=n=>(+n).toFixed(1);
+  let g=`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})">`;
+  for(const d of [-1,1]){
+    g+=`<path d="M${f(s*.1)} ${f(d*s*.06)}l${f(s*.12)} ${f(d*s*.16)}M${f(s*.06)} ${f(d*s*.07)}l${f(-s*.02)} ${f(d*s*.2)}M${f(s*.02)} ${f(d*s*.06)}l${f(-s*.14)} ${f(d*s*.16)}" stroke="${K}" stroke-width="${f(Math.max(.8,s*.022))}" stroke-linecap="round" fill="none"/>`;
+  }
+  const ax=-s*.16,rx=s*.3,ry=s*.15;
+  g+=`<ellipse cx="${f(ax)}" cy="0" rx="${f(rx)}" ry="${f(ry)}" fill="${B}" stroke="${K}" stroke-width=".9"/>`;
+  for(const xs of [-.06,-.18,-.3]){const X=xs*s,h=ry*Math.sqrt(Math.max(0,1-((X-ax)/rx)**2))*.9;g+=`<path d="M${f(X)} ${f(-h)}Q${f(X-s*.03)} 0 ${f(X)} ${f(h)}" stroke="${K}" stroke-width="${f(Math.max(.8,s*.035))}" fill="none" opacity=".75"/>`}
+  g+=`<ellipse cx="${f(s*.14)}" cy="0" rx="${f(s*.13)}" ry="${f(s*.12)}" fill="${T}" stroke="${K}" stroke-width=".9"/>`;
+  g+=`<ellipse cx="${f(s*.32)}" cy="0" rx="${f(s*.08)}" ry="${f(s*.11)}" fill="${T}" stroke="${K}" stroke-width=".9"/>`;
+  for(const d of [-1,1])g+=`<ellipse cx="${f(s*.34)}" cy="${f(d*s*.075)}" rx="${f(s*.06)}" ry="${f(s*.047)}" fill="${E}" stroke="${K}" stroke-width=".6"/>`;
+  for(const d of [-1,1])g+=`<ellipse cx="${f(-s*.13)}" cy="${f(d*s*.2)}" rx="${f(s*.36)}" ry="${f(s*.12)}" transform="rotate(${-d*25} ${f(-s*.13)} ${f(d*s*.2)})" fill="#fff" fill-opacity=".6" stroke="${K}" stroke-opacity=".45" stroke-width=".8"/>`;
+  return g+'</g>';
+}
+const MARK=`<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">${fly(15,15,26,-35)}</svg>`;
+
+function larva(x,y,l,rot){
+  const f=n=>(+n).toFixed(1);
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})"><rect x="${f(-l/2)}" y="${f(-l*.17)}" width="${f(l)}" height="${f(l*.34)}" rx="${f(l*.17)}" fill="#fff3dc" stroke="#2b130b" stroke-width=".9"/><path d="M${f(-l/4)} ${f(-l*.15)}v${f(l*.3)}M0 ${f(-l*.16)}v${f(l*.32)}M${f(l/4)} ${f(-l*.15)}v${f(l*.3)}" stroke="#2b130b" stroke-width=".8" opacity=".4"/></g>`;
+}
+
+function drawRack(s){
+  const W=s.clientWidth,H=s.clientHeight;if(W<10||H<10)return;
+  let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+  const n=W<440?4:5,P=n===5?[.5,.34,.2,.11,.05]:[.5,.25,.11,.05];
+  const pad=Math.max(6,Math.min(48,W*.04)),col=(W-pad*2)/n,vw=Math.min(88,col*.56),plugH=vw*.62;
+  const shelf=H-12,vh=Math.min(shelf-plugH*1.05,vw*3.6),GOLD='#f4b93a',PRO='#5a2410',K='#2b130b',f=n=>(+n).toFixed(1);
+  let defs='',out=`<rect x="0" y="${f(shelf)}" width="${f(W)}" height="8" rx="4" fill="${GOLD}"/>`;
+  for(let i=0;i<n;i++){
+    const cx=pad+col*(i+.5),x0=cx-vw/2,x1=cx+vw/2,y0=shelf-vh,rb=Math.min(12,vw*.18);
+    const tube=`M${f(x0)} ${f(y0)}V${f(shelf-rb)}Q${f(x0)} ${f(shelf)} ${f(x0+rb)} ${f(shelf)}H${f(x1-rb)}Q${f(x1)} ${f(shelf)} ${f(x1)} ${f(shelf-rb)}V${f(y0)}Z`;
+    defs+=`<clipPath id="v${i}"><path d="${tube}"/></clipPath>`;
+    const mh=vh*.36,top=shelf-mh,mid=top+mh*P[i],a=2.2;
+    let wave=`M${f(x0)} ${f(top+a)}`;
+    for(let j=0;j<4;j++)wave+=`Q${f(x0+vw*(j+.5)/4)} ${f(top+(j%2?a*2.2:-a))} ${f(x0+vw*(j+1)/4)} ${f(top+a)}`;
+    out+=`<path d="${tube}" fill="#fff" fill-opacity=".13"/><g clip-path="url(#v${i})"><rect x="${f(x0)}" y="${f(mid)}" width="${f(vw)}" height="${f(shelf-mid+2)}" fill="${GOLD}"/>`;
+    for(let j=0;j<7;j++)out+=`<circle cx="${f(x0+4+rnd()*(vw-8))}" cy="${f(mid+4+rnd()*Math.max(1,shelf-mid-8))}" r="1.3" fill="#7a4a0c" fill-opacity=".35"/>`;
+    out+=`<path d="${wave}V${f(mid)}H${f(x0)}Z" fill="${PRO}"/>`;
+    for(let j=0;j<2;j++)out+=larva(x0+vw*(.24+.52*rnd()),top-vw*.01,vw*.17,(rnd()-.5)*40);
+    out+='</g>';
+    const pw=vw*.13,ph=vw*.34,px=rnd()<.5?x0+3:x1-3-pw,py=y0+vh*(.4+.16*rnd());
+    out+=`<rect x="${f(px)}" y="${f(py)}" width="${f(pw)}" height="${f(ph)}" rx="${f(pw/2)}" fill="#9a5d24" stroke="${K}" stroke-width=".9"/><path d="M${f(px+pw*.3)} ${f(py+1)}l${f(-pw*.3)} ${f(-pw*.5)}M${f(px+pw*.7)} ${f(py+1)}l${f(pw*.3)} ${f(-pw*.5)}" stroke="${K}" stroke-width=".9" stroke-linecap="round"/>`;
+    out+=fly(cx+(rnd()-.5)*vw*.2,y0+plugH*.75+vh*(.12+.1*rnd()),vw*.5,-90+(rnd()-.5)*60);
+    out+=`<path d="${tube}" fill="none" stroke="#fff4e4" stroke-opacity=".9" stroke-width="2"/><path d="M${f(x0+vw*.16)} ${f(y0+plugH*.7)}V${f(top-vw*.3)}" stroke="#fff" stroke-opacity=".3" stroke-width="${f(Math.max(2,vw*.07))}" stroke-linecap="round"/>`;
+    const pt=y0-plugH*.42;
+    out+=`<rect x="${f(x0+1.5)}" y="${f(pt)}" width="${f(vw-3)}" height="${f(plugH)}" rx="${f(vw*.12)}" fill="#efe2cc"/><ellipse cx="${f(cx)}" cy="${f(pt+2)}" rx="${f(vw*.56)}" ry="${f(plugH*.34)}" fill="#fffaf1"/>`;
+    for(let j=0;j<3;j++)out+=`<circle cx="${f(x0+vw*(.22+.28*j))}" cy="${f(pt-plugH*.1+rnd()*3)}" r="${f(vw*.17)}" fill="#fffaf1"/>`;
+  }
+  s.innerHTML=`<svg viewBox="0 0 ${f(W)} ${f(H)}" aria-hidden="true"><defs>${defs}</defs>${out}</svg>`;
+}
+
+const app=document.getElementById('app');
+let state;try{state=JSON.parse(document.getElementById('state').textContent)}catch(e){state={}}
+if(!state||typeof state!=='object')state={};
+state.v=1;
+if(!state.f||typeof state.f!=='object')state.f={};
+if(!state.img||typeof state.img!=='object')state.img={};
+const EDIT_MODE=/(^|&)edit(=|&|$)/.test(location.search.slice(1));
+let tab='home',editing=false,draft=null,dirty=false,canEdit=EDIT_MODE,pending=null,cancelArm=0,ro=null,msg='',stashTimer=0;
+const clone=o=>JSON.parse(JSON.stringify(o));
+const cur=()=>editing&&draft?draft:state;
+const val=k=>{const x=cur().f[k];return typeof x==='string'?x.trim():''};
+const imgsOf=k=>{const a=cur().img[k];return Array.isArray(a)?a.filter(o=>o&&typeof o.src==='string'&&o.src.indexOf('data:image/')===0):[]};
+const filled=f=>!!(val(f.k)||imgsOf(f.k).length);
+const tabFields=id=>F.filter(f=>f.t===id);
+const chip=(t,soft)=>canEdit?`<span class="chip${soft?' soft':''}">${t}</span>`:'';
+
+function header(){
+  return `<header class="top"><div class="wrap top-in"><a class="brand" href="#home">${MARK}<span data-name="brand"></span></a><nav class="tabs" aria-label="Portfolio sections">${TABS.map(x=>`<a href="#${x.id}"${x.id===tab?' class="on" aria-current="page"':''}>${x.label}</a>`).join('')}</nav>${canEdit&&!editing?'<button class="btn" type="button" data-act="edit">Edit page</button>':''}</div></header>`;
+}
+function home(){
+  const E=editing;
+  return `<section class="hero band"><div class="wrap hero-grid">
+<div class="ga-title">${E?'<label class="lab" for="in-title">Project title</label><textarea id="in-title" class="in-title" data-k="title" rows="2"></textarea>':'<h1 data-title></h1>'}</div>
+<div class="ga-hook">${E?`<label class="lab" for="in-hook">One-sentence hook</label><p class="g">${HOOK_G}</p><textarea id="in-hook" data-k="hook" rows="2"></textarea>`:'<div class="hook" data-body="hook"></div>'}</div>
+<aside class="who ga-who"><span class="who-l">Researcher</span>${E?'<label class="vh" for="in-name">Your name</label><input type="text" id="in-name" data-k="name" placeholder="Your full name" autocomplete="name">':'<strong data-name="who"></strong>'}<span>Pinnacle Project</span><span>2026–27 school year</span><a class="pill" href="#about">Meet the researcher</a></aside>
+<div class="rack" id="rack" role="img" aria-label="Illustration: a rack of fly vials whose food shifts from protein-rich to carbohydrate-rich, with larvae, pupae and adult fruit flies inside"></div>
+<div class="legend ga-legend"><span><i class="sw" style="background:#5a2410"></i>Protein, such as yeast</span><span><i class="sw" style="background:#f4b93a"></i>Carbohydrate, such as sugar</span><span>Illustration: each vial's food shifts from protein-rich to carbohydrate-rich, left to right</span></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="sec-h"><h2>Project at a glance</h2>${chip('Required for the December draft: home page')}</div><div class="grid">${tabFields('home').map(field).join('')}</div></div></section>
+<section class="band alt"><div class="wrap"><div class="sec-h"><h2>How a fruit fly grows</h2><p class="sub">Typical times at 25 °C. Diet can speed development up or slow it down, which is what this project tests.</p></div><div class="cycle">${STAGES.map(s=>`<div class="stage"><svg viewBox="0 0 140 80" aria-hidden="true">${s[3]||fly(68,40,92,0)}</svg><h3>${s[0]}</h3><p class="when">${s[1]}</p><p>${s[2]}</p></div>`).join('')}</div></div></section>
+<section class="band"><div class="wrap"><div class="sec-h"><h2>Explore the portfolio</h2></div><div class="cards">${TABS.slice(1).map(card).join('')}</div></div></section>`;
+}
+function card(x){
+  const fs=tabFields(x.id),n=fs.filter(filled).length;
+  return `<a class="card" href="#${x.id}"><h3>${x.label}</h3><p>${x.intro}</p>${canEdit?`<span class="prog">${n} of ${fs.length} sections filled in${x.req?'<span class="chip">Required</span>':''}</span>`:''}</a>`;
+}
+function page(t){
+  return `<section class="band page-head"><div class="wrap"><h1>${t.h}</h1><p>${t.intro}</p>${chip(t.req?'Required for the December draft: fill in at least one section on this tab':'Optional for the December draft',!t.req)}</div></section><section class="band"><div class="wrap grid">${tabFields(t.id).map(field).join('')}</div></section>`;
+}
+function field(f){
+  const cls=`fld s${f.s}`;
+  if(editing){
+    return `<section class="${cls}"><h3>${f.h}</h3><p class="g">${f.g}</p>${f.txt?`<label class="vh" for="in-${f.k}">${f.h}</label><textarea id="in-${f.k}" data-k="${f.k}" rows="4"></textarea>`:''}${f.img?imgEditor(f):''}</section>`;
+  }
+  let body;
+  if(!filled(f))body=(f.img&&!f.opt)?`<div class="todo frame${f.portrait?' portrait':''}">${CAM}<b>What to add here</b><p>${f.g}</p></div>`:`<div class="todo"><b>What to write here</b><p>${f.g}</p></div>`;
+  else body=`<div class="imgs${f.img==='one'?' one':''}${f.portrait?' portrait':''}" data-imgs="${f.k}"></div><div class="txt${f.tl?' tl':''}" data-body="${f.k}"></div>`;
+  return `<section class="${cls}"><h3>${f.h}</h3>${body}</section>`;
+}
+function imgEditor(f){
+  return `<div class="imged"><div data-thumbs="${f.k}"></div><label class="btn"><input class="vh" type="file" accept="image/*" data-up="${f.k}"${f.img==='many'?' multiple':''}>${PLUS}<span>${f.img==='one'?'Choose image':'Add images'}</span></label>${f.opt?'<span class="opt">Optional</span>':''}<span class="upmsg" data-upmsg="${f.k}" role="status"></span></div>`;
+}
+const footer=()=>`<footer class="band foot"><div class="wrap foot-in"><span><strong data-name="foot"></strong>, Pinnacle Project 2026–27</span><span>Research on diet and development in <i>Drosophila melanogaster</i></span></div></footer>`;
+const banner=()=>`<div class="band banner"><div class="wrap"><span>This browser has edits that aren't on the live site yet.</span><span class="row"><button class="btn primary" type="button" data-act="restore">Restore edits</button><button class="btn" type="button" data-act="discard">Discard</button></span></div></div>`;
+const editbar=()=>`<div class="editbar" role="region" aria-label="Editing controls"><div class="wrap eb-in"><div class="eb-txt"><strong>Editing</strong><span class="eb-msg" role="status"></span><span class="eb-prog"></span><span class="eb-tip">Start a line with “- ” to make a bullet point.</span></div><div class="row"><button class="btn" type="button" data-act="cancel">Exit editing</button><button class="btn primary" type="button" data-act="download">Download index.html</button></div></div></div>`;
+
+function linkify(el,t){
+  t.split(/(https:\/\/[^\s<>"]+)/).forEach((part,i)=>{
+    if(i%2){const a=document.createElement('a');a.href=part;a.textContent=part;a.rel='noopener';el.appendChild(a)}
+    else if(part)el.appendChild(document.createTextNode(part));
+  });
+}
+function fillText(el,str){
+  el.textContent='';let p=null,ul=null;
+  for(const raw of str.replace(/\r/g,'').split('\n')){
+    const l=raw.trim();
+    if(!l){p=null;ul=null;continue}
+    const m=l.match(/^[-•*]\s+(.*)$/);
+    if(m){if(!ul){ul=document.createElement('ul');el.appendChild(ul)}p=null;const li=document.createElement('li');linkify(li,m[1]);ul.appendChild(li)}
+    else{ul=null;if(!p){p=document.createElement('p');el.appendChild(p)}else p.appendChild(document.createElement('br'));linkify(p,l)}
+  }
+}
+function fillImgs(el,k){
+  const f=F.find(x=>x.k===k);el.textContent='';
+  for(const o of imgsOf(k)){
+    const fig=document.createElement('figure'),im=document.createElement('img');
+    im.src=o.src;im.alt=typeof o.cap==='string'&&o.cap?o.cap:(f?f.h:'');im.loading='lazy';fig.appendChild(im);
+    if(typeof o.cap==='string'&&o.cap.trim()){const c=document.createElement('figcaption');linkify(c,o.cap.trim());fig.appendChild(c)}
+    el.appendChild(fig);
+  }
+}
+function fillThumbs(el,k){
+  el.textContent='';
+  (Array.isArray(draft.img[k])?draft.img[k]:[]).forEach((o,i)=>{
+    const d=document.createElement('div');d.className='thumb';
+    const im=document.createElement('img');im.src=o.src;im.alt='';
+    const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Remove';b.dataset.act='rm';b.dataset.k=k;b.dataset.i=i;
+    if(k==='photo'){const s=document.createElement('span');s.textContent='Your photo';d.append(im,s,b)}
+    else{const inp=document.createElement('input');inp.type='text';inp.id=`cap-${k}-${i}`;inp.placeholder='Caption: what does this show?';inp.setAttribute('aria-label','Caption');inp.value=typeof o.cap==='string'?o.cap:'';inp.dataset.cap=k;inp.dataset.i=i;d.append(im,inp,b)}
+    el.appendChild(d);
+  });
+}
+function grow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight+4,900)+'px'}
+
+function render(){
+  const t=TABS.find(x=>x.id===tab)||TABS[0];
+  document.body.classList.toggle('editing',editing);
+  app.innerHTML=header()+(pending&&!editing?banner():'')+'<main>'+(t.id==='home'?home():page(t))+'</main>'+footer()+(editing?editbar():'');
+  hydrate();
+}
+function hydrate(){
+  const n=val('name');
+  document.title=pageTitle(cur());
+  app.querySelectorAll('[data-name]').forEach(el=>{const w=el.dataset.name;el.textContent=n||(w==='brand'?'Research portfolio':'Your name');el.classList.toggle('ph',!n&&w!=='brand')});
+  const h1=app.querySelector('[data-title]');if(h1)h1.textContent=val('title')||TITLE;
+  app.querySelectorAll('[data-body]').forEach(el=>{const k=el.dataset.body,v=val(k);if(k==='hook'&&!v){el.innerHTML=`<div class="todo"><b>What to write here</b><p>${HOOK_G}</p></div>`;return}fillText(el,v)});
+  app.querySelectorAll('[data-imgs]').forEach(el=>fillImgs(el,el.dataset.imgs));
+  if(editing&&draft){
+    app.querySelectorAll('textarea[data-k],input[data-k]').forEach(el=>{const k=el.dataset.k,x=draft.f[k];el.value=typeof x==='string'?x:(k==='title'?TITLE:'');if(el.tagName==='TEXTAREA')grow(el)});
+    app.querySelectorAll('[data-thumbs]').forEach(el=>fillThumbs(el,el.dataset.thumbs));
+  }
+  if(ro){ro.disconnect();ro=null}
+  const rk=document.getElementById('rack');
+  if(rk){const draw=()=>drawRack(rk);ro=new ResizeObserver(draw);ro.observe(rk)}
+  updateBar();
+}
+function updateBar(){
+  const m=app.querySelector('.eb-msg');if(m)m.textContent=msg;
+  const p=app.querySelector('.eb-prog');
+  if(p){const c=id=>tabFields(id).filter(filled).length+'/'+tabFields(id).length;p.textContent=`About me ${c('about')}, Process ${c('process')} filled in`}
+}
+function setMsg(t){msg=t;updateBar()}
+function markDirty(){dirty=true;setMsg('Changes not downloaded yet');clearTimeout(stashTimer);stashTimer=setTimeout(stash,800)}
+function stash(){if(!draft)return;try{localStorage.setItem(KEY,JSON.stringify(draft))}catch(e){}}
+
+function readURL(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(file)})}
+async function shrink(file,max){
+  const url=await readURL(file);
+  const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  const sc=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc));
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+  const out=c.toDataURL('image/jpeg',.85);if(out.indexOf('data:image/')!==0)throw new Error('encode');
+  return out;
+}
+async function onFiles(inp){
+  const k=inp.dataset.up,f=F.find(x=>x.k===k),files=[...(inp.files||[])];inp.value='';
+  if(!f||!files.length||!draft)return;
+  const say=t=>{const m=app.querySelector(`[data-upmsg="${k}"]`);if(m)m.textContent=t};
+  say('Adding…');let added=0,failed=0;
+  for(const file of files.slice(0,f.img==='one'?1:12)){
+    try{
+      const src=await shrink(file,f.max||1400);if(!editing||!draft)return;
+      const item={src,cap:''};
+      if(f.img==='one')draft.img[k]=[item];else{if(!Array.isArray(draft.img[k]))draft.img[k]=[];draft.img[k].push(item)}
+      added++;
+    }catch(e){failed++}
+  }
+  if(added){const el=app.querySelector(`[data-thumbs="${k}"]`);if(el)fillThumbs(el,k);markDirty()}
+  say(failed?`${failed} file${failed>1?'s':''} couldn't be read. Try a JPG or PNG.`:(added?'Added. Save to keep it.':''));
+}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pageTitle(st){const n=st&&st.f&&typeof st.f.name==='string'?st.f.name.trim():'';return (n?n+' | ':'')+'Fruit Fly Diet Portfolio'}
+function buildDoc(st){
+  const j=JSON.stringify(st).replace(/</g,'\\u003c');
+  const d=document.querySelector('meta[name=description]');
+  return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+    +'<title>'+esc(pageTitle(st))+'</title>\n'
+    +'<meta name="description" content="'+esc(d?d.content:'')+'">\n'
+    +'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    +document.getElementById('fonts').outerHTML
+    +'\n<style id="css">'+document.getElementById('css').textContent+'</style>\n</head>\n<body>\n'
+    +'<div id="app"><p class="band">Loading the portfolio…</p></div>\n'
+    +'<noscript><p class="band">This portfolio needs JavaScript turned on to display.</p></noscript>\n'
+    +'<script type="application/json" id="state">'+j+'<\/script>\n'
+    +'<script id="main">'+document.getElementById('main').textContent+'<\/script>\n</body>\n</html>\n';
+}
+function download(){
+  if(!draft)return;
+  try{
+    const url=URL.createObjectURL(new Blob([buildDoc(draft)],{type:'text/html'}));
+    const a=document.createElement('a');a.href=url;a.download='index.html';document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},2000);
+    dirty=false;stash();setMsg('Downloaded index.html. Upload it to your GitHub repository to update the site.');
+  }catch(e){setMsg("Couldn't create the download in this browser. Try Chrome, Edge or Firefox.")}
+}
+
+app.addEventListener('input',e=>{
+  const t=e.target;if(!editing||!draft)return;
+  if(t.dataset.k){draft.f[t.dataset.k]=t.value;if(t.tagName==='TEXTAREA')grow(t);markDirty()}
+  else if(t.dataset.cap){const a=draft.img[t.dataset.cap],o=Array.isArray(a)?a[+t.dataset.i]:null;if(o){o.cap=t.value;markDirty()}}
+});
+app.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.up&&editing)onFiles(t)});
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='edit'){draft=clone(state);editing=true;dirty=false;msg='Edits stay in this browser until you download the file and upload it to GitHub.';render()}
+  else if(a==='download')download();
+  else if(a==='cancel'){
+    if(dirty&&!cancelArm){cancelArm=1;b.textContent='Discard changes?';setTimeout(()=>{cancelArm=0;if(b.isConnected)b.textContent='Exit editing'},4000);return}
+    if(dirty){try{localStorage.removeItem(KEY)}catch(err){}}
+    cancelArm=0;editing=false;draft=null;dirty=false;msg='';render();
+  }
+  else if(a==='rm'&&draft){const arr=draft.img[b.dataset.k];if(Array.isArray(arr)){arr.splice(+b.dataset.i,1);const el=app.querySelector(`[data-thumbs="${b.dataset.k}"]`);if(el)fillThumbs(el,b.dataset.k);markDirty()}}
+  else if(a==='restore'){try{const d=JSON.parse(pending);if(d&&d.f&&d.img){draft=d;editing=true;pending=null;markDirty();render()}}catch(err){pending=null;render()}}
+  else if(a==='discard'){pending=null;try{localStorage.removeItem(KEY)}catch(err){}render()}
+});
+
+const valid=new Set(TABS.map(t=>t.id));
+function route(){const h=location.hash.slice(1);tab=valid.has(h)?h:'home';render();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+function init(){
+  if(EDIT_MODE){try{const s=localStorage.getItem(KEY);if(s){if(s===JSON.stringify(state))localStorage.removeItem(KEY);else pending=s}}catch(e){}}
+  route();
+}
+init();
+}
+</script>
+</body>
+</html>
